@@ -119,7 +119,26 @@ window.PROJECTS = [
       { type: "video", src: "assets/projects/drone-door-opener/gripper-open-close.mp4", poster: "assets/projects/drone-door-opener/gripper-open-close-poster.jpg", loop: true,
         caption: "Bench test of the gripper through its full range: opening all the way and closing again under joystick control." },
       { type: "video", src: "assets/projects/drone-door-opener/boom-twist.mp4", poster: "assets/projects/drone-door-opener/boom-twist-poster.jpg", loop: true,
-        caption: "Bench test of the twist: the boom rotates the gripper about its own axis, the motion that turns a door handle." }
+        caption: "Bench test of the twist: the boom rotates the gripper about its own axis, the motion that turns a door handle." },
+
+      { type: "text", heading: "Making the linear drive push in both directions",
+        body:
+          "Early tests showed the leadscrew stage retracting easily but struggling to extend, and binding at some positions. I checked the NEO 550's torque against the 3/8\" four-start Acme screw (12.7 mm of travel per turn): driven directly, it could push only about 60 N at a 20 A current limit. A second problem was the arm's weight: about 2.5 kg hangs out in front of the carriage, which tips the carriage and drags it against the rails.\n\n" +
+          "- Designed a 3D-printed 5:1 planetary gearbox (12-tooth sun, three 18-tooth planets, 48-tooth ring, module 1) that bolts to the motor face, for an estimated 4x more push force.\n" +
+          "- Added an Oldham coupling between the gearbox and the screw, so small motor-to-screw misalignment no longer binds the screw.\n" +
+          "- Designed a printed rail block that bolts across the two rails and holds the screw in a sealed R6-2RS bearing, with 5 mm spacers and clamp collars on both sides. The screw's push and pull goes into the frame instead of the motor and gearbox.\n" +
+          "- Designed a front roller cradle at the front end of the rails. The sliding boom tube rides on two 608 bearings underneath and two 623 bearings set at 45 degrees on top, so the front of the frame carries the arm's weight instead of the carriage.\n" +
+          "- Wrote a load model for the cradle: it estimated the force to slide the carriage drops from about 140 N to under 10 N over the first 110 mm of travel. It also showed the bottom rollers must line up with the carriage to within about 1 mm, so I gave them set screws to adjust their height.\n" +
+          "- Generated the gear geometry in Python and checked tooth clearance and part clashes before printing.\n" +
+          "- Replaced six single printed T-slot nut carriers with two long strips, each holding three steel nuts at the mount's 50 mm bolt spacing." },
+      { type: "image", src: "assets/projects/drone-door-opener/gearbox-exploded.jpg",
+        caption: "Exploded view of the printed 5:1 planetary gearbox, from the motor (left) to the hub that clamps the leadscrew (right)." },
+      { type: "image", src: "assets/projects/drone-door-opener/rail-block-exploded.jpg",
+        caption: "Exploded view of the rail block: a sealed bearing in a printed block that bolts across the rails, held on the screw by spacers and clamp collars." },
+      { type: "image", src: "assets/projects/drone-door-opener/cradle-exploded.jpg",
+        caption: "Exploded view of the front roller cradle. The boom tube (shown faint) rolls on two bottom and two top bearings; the base slides over the rail ends." },
+      { type: "video", src: "assets/projects/drone-door-opener/leadscrew-out-and-back.mp4", poster: "assets/projects/drone-door-opener/leadscrew-out-and-back-poster.jpg", loop: true,
+        caption: "Bench test after the upgrade, with the printed gearbox and rail bearing block installed: the stage drives out and back again under joystick control." }
     ]
   },
   {
